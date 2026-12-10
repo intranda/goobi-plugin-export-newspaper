@@ -13,7 +13,6 @@ import java.util.regex.Pattern;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.SubnodeConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 import org.goobi.beans.Process;
 import org.goobi.beans.ProjectFileGroup;
@@ -22,6 +21,7 @@ import org.goobi.production.plugin.interfaces.IExportPlugin;
 import org.goobi.production.plugin.interfaces.IPlugin;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.StorageProvider;
 import de.sub.goobi.helper.VariableReplacer;
 import de.sub.goobi.helper.exceptions.DAOException;
@@ -110,7 +110,7 @@ public class NewspaperExportPlugin implements IExportPlugin, IPlugin {
 
         prefs = process.getRegelsatz().getPreferences();
         XMLConfiguration globalSettings = ConfigPlugins.getPluginConfig(title);
-        globalSettings.setExpressionEngine(new XPathExpressionEngine());
+        globalSettings.setExpressionEngine(new SafeXPathExpressionEngine());
 
         SubnodeConfiguration projectSettings = null;
         // order of configuration is:
